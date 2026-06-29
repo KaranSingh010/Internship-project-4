@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AETHER | Premium Weather Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Remix Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================
+            BACKGROUND
+    =========================== -->
+
+    <div class="background"></div>
+
+    <div class="overlay"></div>
+
+    <!-- ==========================
+            MAIN CONTAINER
+    =========================== -->
+
+    <main class="container">
+
+        <!-- ==========================
+                HEADER
+        =========================== -->
+
+        <header class="header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+
+                    <i class="ri-cloudy-2-fill"></i>
+
+                </div>
+
+                <div class="logo-content">
+
+                    <h1>AETHER</h1>
+
+                    <p>Beyond The Forecast</p>
+
+                </div>
+
+            </div>
+
+            <div class="search-section">
+
+                <div class="search-box">
+
+                    <i class="ri-search-line"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search any city">
+
+                </div>
+
+                <button id="searchBtn">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- ==========================
+                HERO SECTION
+        =========================== -->
+
+        <section class="hero">
+
+            <!-- LEFT PANEL -->
+
+            <div class="current-weather">
+
+                <div class="weather-icon">
+
+                    <img
+                        id="weatherIcon"
+                        src="images/clear.png"
+                        alt="Weather Icon">
+
+                </div>
+
+                <div class="weather-details">
+
+                    <h1 id="temperature">
+
+                        31°
+
+                    </h1>
+
+                    <h2 id="city">
+
+                        New Delhi
+
+                    </h2>
+
+                    <p id="country">
+
+                        India
+
+                    </p>
+
+                    <div class="weather-status">
+
+                        <i class="ri-sun-fill"></i>
+
+                        <span id="condition">
+
+                            Clear Sky
+
+                        </span>
+
+                    </div>
+
+                    <p id="currentDate">
+
+                        Tuesday, 30 June 2026
+
+                    </p>
+
+                </div>
+
+            </div>
+            <!-- RIGHT PANEL -->
+
+            <div class="weather-stats">
+
+                <div class="stat-card">
+
+                    <div class="card-top">
+
+                        <span>Feels Like</span>
+
+                        <i class="ri-temp-hot-line"></i>
+
+                    </div>
+
+                    <h3 id="feelsLike">
+
+                        34°
+
+                    </h3>
+
+                    <p>Comfort Temperature</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="card-top">
+
+                        <span>Humidity</span>
+
+                        <i class="ri-drop-fill"></i>
+
+                    </div>
+
+                    <h3 id="humidity">
+
+                        62%
+
+                    </h3>
+
+                    <p>Moisture Level</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="card-top">
+
+                        <span>Wind Speed</span>
+
+                        <i class="ri-windy-fill"></i>
+
+                    </div>
+
+                    <h3 id="windSpeed">
+
+                        14 km/h
+
+                    </h3>
+
+                    <p>North East</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="card-top">
+
+                        <span>Pressure</span>
+
+                        <i class="ri-dashboard-3-fill"></i>
+
+                    </div>
+
+                    <h3 id="pressure">
+
+                        1012 hPa
+
+                    </h3>
+
+                    <p>Normal Range</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+              TODAY'S HIGHLIGHTS
+        =========================== -->
+
+        <section class="highlights">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Today's Highlights
+
+                </h2>
+
+            </div>
+
+            <div class="highlight-grid">
+
+                <!-- UV INDEX -->
+
+                <div class="highlight-card">
+
+                    <div class="highlight-top">
+
+                        <span>
+
+                            UV Index
+
+                        </span>
+
+                        <i class="ri-sun-line"></i>
+
+                    </div>
+
+                    <h2 id="uvIndex">
+
+                        5.8
+
+                    </h2>
+
+                    <p>
+
+                        Moderate Exposure
+
+                    </p>
+
+                </div>
+
+                <!-- AIR QUALITY -->
+
+                <div class="highlight-card">
+
+                    <div class="highlight-top">
+
+                        <span>
+
+                            Air Quality
+
+                        </span>
+
+                        <i class="ri-leaf-line"></i>
+
+                    </div>
+
+                    <h2 id="airQuality">
+
+                        Good
+
+                    </h2>
+
+                    <p>
+
+                        AQI 42
+
+                    </p>
+
+                </div>
+
+                <!-- VISIBILITY -->
+
+                <div class="highlight-card">
+
+                    <div class="highlight-top">
+
+                        <span>
+
+                            Visibility
+
+                        </span>
+
+                        <i class="ri-eye-line"></i>
+
+                    </div>
+
+                    <h2 id="visibility">
+
+                        10 km
+
+                    </h2>
+
+                    <p>
+
+                        Crystal Clear
+
+                    </p>
+
+                </div>
+
+                <!-- CLOUDS -->
+
+                <div class="highlight-card">
+
+                    <div class="highlight-top">
+
+                        <span>
+
+                            Cloud Cover
+
+                        </span>
+
+                        <i class="ri-cloud-line"></i>
+
+                    </div>
+
+                    <h2 id="clouds">
+
+                        18%
+
+                    </h2>
+
+                    <p>
+
+                        Mostly Clear
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+                <!-- ==========================
+              WEATHER INSIGHTS
+        =========================== -->
+
+        <section class="insights">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Weather Insights
+
+                </h2>
+
+            </div>
+
+            <div class="insights-grid">
+
+                <!-- SUNRISE -->
+
+                <div class="insight-card">
+
+                    <div class="insight-header">
+
+                        <i class="ri-sun-line"></i>
+
+                        <span>Sunrise</span>
+
+                    </div>
+
+                    <h3 id="sunrise">
+
+                        06:01 AM
+
+                    </h3>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill sunrise-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUNSET -->
+
+                <div class="insight-card">
+
+                    <div class="insight-header">
+
+                        <i class="ri-moon-clear-line"></i>
+
+                        <span>Sunset</span>
+
+                    </div>
+
+                    <h3 id="sunset">
+
+                        07:18 PM
+
+                    </h3>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill sunset-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- CHANCE OF RAIN -->
+
+                <div class="insight-card">
+
+                    <div class="insight-header">
+
+                        <i class="ri-rainy-line"></i>
+
+                        <span>Rain Chance</span>
+
+                    </div>
+
+                    <h3 id="rainChance">
+
+                        18%
+
+                    </h3>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill rain-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- WIND DIRECTION -->
+
+                <div class="insight-card">
+
+                    <div class="insight-header">
+
+                        <i class="ri-compass-3-line"></i>
+
+                        <span>Wind Direction</span>
+
+                    </div>
+
+                    <div class="wind-compass">
+
+                        <div class="compass-circle">
+
+                            <div class="compass-arrow"
+                                 id="windDirection"></div>
+
+                        </div>
+
+                    </div>
+
+                    <p id="windDegree">
+
+                        North-East • 42°
+
+                    </p>
+
+                </div>
+
+                <!-- DEW POINT -->
+
+                <div class="insight-card">
+
+                    <div class="insight-header">
+
+                        <i class="ri-water-percent-line"></i>
+
+                        <span>Dew Point</span>
+
+                    </div>
+
+                    <h3 id="dewPoint">
+
+                        24°C
+
+                    </h3>
+
+                    <p>
+
+                        Comfortable Air
+
+                    </p>
+
+                </div>
+
+                <!-- MOON PHASE -->
+
+                <div class="insight-card">
+
+                    <div class="insight-header">
+
+                        <i class="ri-moon-foggy-line"></i>
+
+                        <span>Moon Phase</span>
+
+                    </div>
+
+                    <h3 id="moonPhase">
+
+                        Waxing Crescent
+
+                    </h3>
+
+                    <p>
+
+                        22% Illuminated
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+                <!-- ==========================
+              TODAY'S FORECAST
+        =========================== -->
+
+        <section class="hourly-forecast">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Today's Forecast
+
+                </h2>
+
+                <button class="view-all">
+
+                    Next 24 Hours
+
+                </button>
+
+            </div>
+
+            <div class="hourly-container">
+
+                <div class="hour-card">
+
+                    <p>Now</p>
+
+                    <img src="images/clear.png"
+                         alt="">
+
+                    <h3>31°</h3>
+
+                    <span>0%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>11 AM</p>
+
+                    <img src="images/sun.png"
+                         alt="">
+
+                    <h3>33°</h3>
+
+                    <span>0%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>01 PM</p>
+
+                    <img src="images/cloudy.png"
+                         alt="">
+
+                    <h3>35°</h3>
+
+                    <span>5%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>03 PM</p>
+
+                    <img src="images/cloud.png"
+                         alt="">
+
+                    <h3>34°</h3>
+
+                    <span>10%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>05 PM</p>
+
+                    <img src="images/rain.png"
+                         alt="">
+
+                    <h3>30°</h3>
+
+                    <span>45%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>07 PM</p>
+
+                    <img src="images/storm.png"
+                         alt="">
+
+                    <h3>28°</h3>
+
+                    <span>60%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>09 PM</p>
+
+                    <img src="images/moon.png"
+                         alt="">
+
+                    <h3>27°</h3>
+
+                    <span>10%</span>
+
+                </div>
+
+                <div class="hour-card">
+
+                    <p>11 PM</p>
+
+                    <img src="images/night.png"
+                         alt="">
+
+                    <h3>26°</h3>
+
+                    <span>0%</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
+              7 DAY FORECAST
+        =========================== -->
+
+        <section class="weekly-forecast">
+
+            <div class="section-header">
+
+                <h2>
+
+                    7-Day Forecast
+
+                </h2>
+
+            </div>
+
+            <div class="forecast-table">
+
+                                <div class="forecast-row">
+
+                    <span>Monday</span>
+
+                    <img src="images/sun.png"
+                         alt="Sunny">
+
+                    <span>Sunny</span>
+
+                    <span>34° / 27°</span>
+
+                </div>
+
+                <div class="forecast-row">
+
+                    <span>Tuesday</span>
+
+                    <img src="images/cloud.png"
+                         alt="Cloudy">
+
+                    <span>Cloudy</span>
+
+                    <span>31° / 25°</span>
+
+                </div>
+
+                <div class="forecast-row">
+
+                    <span>Wednesday</span>
+
+                    <img src="images/rain.png"
+                         alt="Rain">
+
+                    <span>Rain</span>
+
+                    <span>29° / 24°</span>
+
+                </div>
+
+                <div class="forecast-row">
+
+                    <span>Thursday</span>
+
+                    <img src="images/storm.png"
+                         alt="Storm">
+
+                    <span>Storm</span>
+
+                    <span>28° / 23°</span>
+
+                </div>
+
+                <div class="forecast-row">
+
+                    <span>Friday</span>
+
+                    <img src="images/cloudy.png"
+                         alt="Cloudy">
+
+                    <span>Cloudy</span>
+
+                    <span>30° / 25°</span>
+
+                </div>
+
+                <div class="forecast-row">
+
+                    <span>Saturday</span>
+
+                    <img src="images/sun-cloud.png"
+                         alt="Partly Cloudy">
+
+                    <span>Partly Cloudy</span>
+
+                    <span>32° / 26°</span>
+
+                </div>
+
+                <div class="forecast-row">
+
+                    <span>Sunday</span>
+
+                    <img src="images/sun.png"
+                         alt="Sunny">
+
+                    <span>Sunny</span>
+
+                    <span>35° / 28°</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================
+            JAVASCRIPT
+    =========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
